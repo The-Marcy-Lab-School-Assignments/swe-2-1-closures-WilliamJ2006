@@ -17,7 +17,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+Encapsulation in object-oriented programming is to bundle the data and the methods that can be used on that data into one object. Encapsulation allows for enchanced protection and better data control.
 
 ---
 
@@ -40,6 +40,7 @@ First, define what a **closure** is in your own words and then explain how this 
 ### Response 2
 
 Your response here...
+A closure is a inner function that is able to reference variables or parameters in the outerscope/outer function. This allows for incrementing behavior when calling a function multiple times even though functions don't normally save anything after being invoked.
 
 ---
 
@@ -77,3 +78,48 @@ Finally, update the code snippet above to fix it.
 ### Response 3
 
 Your response here...
+The makeNoise method isn't working because it uses arrow function. this will refer to the parent scope which means by using an arrow function, this refers to makeNoise instead of the animal object. 
+
+Two solutions:
+
+```js
+const makeAnimal = (name, species, sound) => {
+  const animal = {
+    name: name,
+    species: species,
+    makeNoise() {
+      console.log(`${this.name} the ${this.species} says ${sound}`)
+    }
+  }
+  return animal;
+}
+
+const betty = makeAnimal('betty', 'cat', 'meow');
+betty.makeNoise(); // undefined the undefined says meow
+
+const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
+bugs.makeNoise(); // undefined the undefined says meow says whatsup doc
+```
+
+```js
+const makeAnimal = (name, species, sound) => {
+  const animal = {
+    name: name,
+    species: species,
+    makeNoise: () => {
+      console.log(`${name} the ${species} says ${sound}`)
+    }
+  }
+  return animal;
+}
+
+const betty = makeAnimal('betty', 'cat', 'meow');
+betty.makeNoise(); // undefined the undefined says meow
+
+const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
+bugs.makeNoise(); // undefined the undefined says meow says whatsup doc
+```
+
+One solution is to turn the arrow function into a method shorthand by turning `makeNoise: () => {}` into `makeNoise() {}`, this way this will refer to the object instead of the arrow function.
+
+Another solution is to completely get rid of this, makeNoise arrow function is able to access the variables in the outer function/scope since the makeAnimal function is a closure.
